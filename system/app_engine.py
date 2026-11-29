@@ -1,5 +1,6 @@
 import asyncio
 import os
+import sys
 from pathlib import Path
 
 from py_compile             import compile
@@ -30,12 +31,12 @@ def init_settings():
 
 
 async def build_app(app_id):
-    #if sys.platform == "win32":
-    #    APP_SRC  = rf'{ROOT_FOLDER}\assets\app_main_src.py' #do not confuse with assets in workfolder 
-    #    APP_EXE  = rf'{APPS_FOLDER}\{app}\app_main.py'
-    #else: 
-    APP_SRC  = f'{ROOT_FOLDER}/assets/app_main_src.py' #do not confuse with assets in workfolder 
-    APP_EXE  = f'{APPS_FOLDER}/{app_id}/app_main.py'
+    if sys.platform == "win32":
+        APP_SRC  = rf'{ROOT_FOLDER}\assets\app_main_src.py' #do not confuse with assets in workfolder 
+        APP_EXE  = rf'{APPS_FOLDER}\{app_id}\app_main.py'
+    else: 
+        APP_SRC  = f'{ROOT_FOLDER}/assets/app_main_src.py' #do not confuse with assets in workfolder 
+        APP_EXE  = f'{APPS_FOLDER}/{app_id}/app_main.py'
 
     print(f'\n\n>>>> Building {app_id} <<<<')  
 
@@ -83,7 +84,7 @@ def build_header_app_info(app_id, src_code, libimport_list, datapoints: list[dat
     #src_code = src_code.replace('#<DATAPOINTS_LENGTH/>',    f'{len(datapoints)},')
 
     ws = WORKSPACE
-    #if sys.platform == "win32": ws = rf'{ws.replace('\\', '\\\\')}' #windows path fix...
+    if sys.platform == "win32": ws = rf'{ws.replace('\\', '\\\\')}' #windows path fix...
 
     libimport_src = ''
     libimport_src += f"sys.path.append('{ws}') #Fix for parent folder import embed_lib\n"

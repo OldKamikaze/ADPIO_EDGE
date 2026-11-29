@@ -1,7 +1,7 @@
 import ujson
 import os
 import shutil
-import asyncio 
+import sys
 from   pathlib import Path
 
 from lib.globals       import ROOT_FOLDER, WORKSPACE, APPS_FOLDER, ASSET_FOLDER
@@ -55,7 +55,13 @@ class settings_cfg:
         #    try: 
         #        os.mkdir( f"{WORKSPACE}{Path('/log')}" )
         #    except OSError as error:  
-        #        print(error)      
+        #        print(error)
+        
+        if sys.platform == "win32" and not os.path.isdir( f"{WORKSPACE}{Path('/vm')}" ):
+            try: 
+                os.mkdir(f"{WORKSPACE}{Path('/vm')}")
+            except OSError as error:  
+                print(error)             
                                       
         
     def read_settings(self):

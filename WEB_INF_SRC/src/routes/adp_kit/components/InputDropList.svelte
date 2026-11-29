@@ -23,7 +23,6 @@
     const r_id:string = $props.id()
     let   this_el = $state()
     let   old_val = $state('')
-
 </script>
 
 
@@ -66,32 +65,39 @@
                 {/each}
             </datalist>   
 
+
             <!-- svelte-ignore a11y_click_events_have_key_events -->
             <!-- svelte-ignore a11y_no_static_element_interactions -->
-            <div class="picker" onclick={()=>{
+            <div class="picker" style="left: {width + 8}px" onclick={()=>{
                 old_val = value
                 value = ''
                 this_el.focus()
                 this_el.showPicker()
             }}><DataAdd /></div>
+
         {/if}
 
         <label for="input-text-{r_id}" class="input-label">{label}</label>
         <span  class="input-underline"></span>
     </span>
+
+
+
+
 </div>
+
+
+
 
 <style>
     .picker{
-        position: absolute;
-        top: 4px;
-        right: -18px;
         cursor: pointer;
+        top: -20px;
+        position: relative;
+
         &:hover {
             color: #ff9800; 
             transition: all 0.3s ease;     
         }
     }
-
-   
 </style>

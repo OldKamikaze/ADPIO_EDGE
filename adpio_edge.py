@@ -1,8 +1,7 @@
 import asyncio
-from os import path
-
-#if sys.platform == 'win32':
-#    asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy()) #otherwise create_subprocess_exec does not work on
+import sys
+from   os              import path
+from   multiprocessing import freeze_support
 
 import uvicorn
 from   pydantic import BaseModel
@@ -342,9 +341,11 @@ def main():
         log_lvl     = "info"   
         print("DEBUG ON !!!")
 
-    #if sys.platform == "win32":  
-    #    auto_reload = False  #otherwise create_subprocess_exec does not work 
-    #    workers     = 2
+
+    if sys.platform == "win32":  
+        auto_reload = False  #otherwise create_subprocess_exec does not work 
+        workers     = 1      #Works only with 1
+
 
 #Init Workspace DB
     clear_virtual_db()
@@ -381,5 +382,5 @@ def main():
 
 
 if __name__ == "__main__":
-    #if sys.platform == "win32":  freeze_support()
+    if sys.platform == "win32":  freeze_support()
     main()
