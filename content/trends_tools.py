@@ -1,6 +1,6 @@
 import ujson
 
-from datetime import datetime
+from datetime import datetime, timezone
  
 #GET DB
 from content.app_ide            import update_list 
@@ -44,7 +44,7 @@ async def get_trend_list(application_db: application_rec, content):
 
 
 async def load_trend(application_db: application_rec, content): 
-    utc_off = datetime.now().astimezone().utcoffset().total_seconds()
+    utc_off = datetime.now(timezone.utc)().astimezone().utcoffset().total_seconds()
 
     try: 
         trend_recs: list[trend_rec] = await application_db.get_records(trend_rec, trend_rec.name, content['datapoint'], order_by_desc=trend_rec.time, limit=1200)
@@ -54,7 +54,7 @@ async def load_trend(application_db: application_rec, content):
 
 
 async def load_date_range_trend(application_db: application_rec, content):
-    utc_off = datetime.now().astimezone().utcoffset().total_seconds()
+    utc_off = datetime.now(timezone.utc)().astimezone().utcoffset().total_seconds()
 
     start_date = datetime.fromisoformat(content['start'] + " 00:00:00.000000")#.replace("08:00:00", "00:00:00")
     end_date   = datetime.fromisoformat(content['end']   + " 23:59:59.999999")#.replace("08:00:00", "23:59:59")

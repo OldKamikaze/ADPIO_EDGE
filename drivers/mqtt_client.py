@@ -1,7 +1,7 @@
 import threading
 import ujson
 import asyncio
-from   datetime import datetime
+from   datetime import datetime, timezone
 
 from drivers.drivers_tools import connect_id_gen
 
@@ -96,7 +96,7 @@ class mqtt_client:
                         object_name  =  key.replace('_', ' '),
                         value        =  jsn[key],
                         online       =  True,
-                        last_updated =  datetime.now(),
+                        last_updated =  lambda: datetime.now(timezone.utc)(),
                         binds        =  [],
                     )) for key in list(jsn.keys())]
                     await server_virt_db.update_records_with_autocreate(connectors_list, connector_rec.id)

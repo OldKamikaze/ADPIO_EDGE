@@ -15,13 +15,14 @@ Build around main fundamentals:
 
 Dependencies for Python:
 ```
-  python312 +
+  python313 +
   uvicorn
   uvloop #optional
   fastapi
   ujson
   sqlmodel
   bacpypes3
+  amqtt
   psutil #cpu and mem info
 ```
 
