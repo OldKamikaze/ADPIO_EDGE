@@ -1,5 +1,6 @@
 from typing   import Any, Dict
-from datetime import datetime,timezone
+from datetime import datetime
+from pydantic import NaiveDatetime
 from pathlib  import Path
 
 from sqlalchemy.orm  import registry
@@ -100,7 +101,7 @@ class logic_rec(application_model, table=True):
 
 
 class trend_rec(application_model, table=True):
-    time      : datetime = Field(default_factory = lambda: datetime.now(timezone.utc), primary_key = True)
+    time      : NaiveDatetime = Field(default_factory = datetime.now, primary_key = True)
     name      : str  =  Field(max_length = 32,  default = 'Datapoint',             )
 
     value     : str  =  Field(max_length = 128, default = '0',                     )

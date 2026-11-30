@@ -1,5 +1,6 @@
 from typing   import Any, Dict
-from datetime import datetime, timezone
+from datetime import datetime
+from pydantic import NaiveDatetime
 from pathlib  import Path
 
 from sqlalchemy.orm  import registry
@@ -24,9 +25,9 @@ class application_rec(workspace_model, table=True):
   
     autostart   : bool      =  Field(default = False                             )
   
-    t_created   : datetime  =  Field(default_factory = lambda: datetime.now(timezone.utc)              )
-    t_updated   : datetime  =  Field(default_factory = lambda: datetime.now(timezone.utc)              )
-    t_built     : datetime  =  Field(default_factory = lambda: datetime.now(timezone.utc)              )
+    t_created   : NaiveDatetime  =  Field(default_factory = datetime.now              )
+    t_updated   : NaiveDatetime  =  Field(default_factory = datetime.now              )
+    t_built     : NaiveDatetime  =  Field(default_factory = datetime.now              )
 
     view_list   : Dict[str, Any] = Field(
         default=[ {'name': 'Dashboard', 'value': 'Dashboard'}, ], 
@@ -56,7 +57,7 @@ class user_rec(workspace_model, table=True):
     name        : str       =  Field(max_length = 12,  default = 'User', primary_key = True)
     password    : str       =  Field(max_length = 16,  default = '',               )
     sessionkey  : str       =  Field(max_length = 32,  default = 'No Key',         )
-    sessionexp  : datetime  =  Field(default_factory = lambda: datetime.now(timezone.utc)                )
+    sessionexp  : NaiveDatetime  =  Field(default_factory = datetime.now                )
     homepage    : str       =  Field(max_length = 24,  default = '/system/about',  )
     profile     : str       =  Field(max_length = 16,  default = 'admin',          )
     description : str       =  Field(max_length = 64,  default = '',               )
@@ -74,7 +75,7 @@ class user_rec(workspace_model, table=True):
 
 
 class logs_rec(workspace_model, table=True):
-    date : datetime  =  Field(default_factory = lambda: datetime.now(timezone.utc), primary_key = True)
+    date : NaiveDatetime  =  Field(default_factory = datetime.now, primary_key = True)
     type : str       =  Field(max_length = 12  , default = 'notype'     ) 
     text : str       =  Field(max_length = 2048, default = 'notext'     ) 
 

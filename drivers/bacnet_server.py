@@ -1,6 +1,6 @@
 import threading
 import asyncio
-from   datetime import datetime, timezone
+from   datetime import datetime
 
 from content.logger        import print_log_bacnet
 from drivers.drivers_tools import connect_id_gen, connect_id_decode
@@ -231,7 +231,7 @@ class bacnet_server():
                     object_name = "", 
                     value       = "",
                     online      = True,
-                    last_updated = lambda: datetime.now(timezone.utc)(),
+                    last_updated = datetime.now(),
                     properties  = {},
                     binds       = [],
                 )
@@ -305,7 +305,7 @@ class bacnet_server():
         if update_fields == {}: return
 
         update_fields['online']       = True
-        update_fields['last_updated'] = lambda: datetime.now(timezone.utc)()
+        update_fields['last_updated'] = datetime.now()
 
         if obj_exists != None:
             await server_virt_db.update_fields(connector_rec, connector_rec.id, params['id'], update_fields)
@@ -357,7 +357,7 @@ class bacnet_server():
                         object_name  = "",
                         value        = "",
                         online       = True,
-                        last_updated = lambda: datetime.now(timezone.utc)(),
+                        last_updated = datetime.now(),
                         properties   = {},
                         binds        = [],
                     ) )

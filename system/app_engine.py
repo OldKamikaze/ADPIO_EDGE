@@ -163,7 +163,7 @@ def build_net_datapoints(app_id, src_code, datapoints: list[datapoints_rec]):
             object_name  =  "",
             value        =  "",
             online       =  False,
-            last_updated =  lambda: datetime.now(timezone.utc),
+            last_updated =  datetime.now(),
             properties   =  {{}},
             binds        =  [],
         ),"""

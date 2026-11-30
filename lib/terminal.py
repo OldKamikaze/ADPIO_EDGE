@@ -2,7 +2,8 @@ import sys
 import os
 from pathlib  import Path
 
-from datetime import datetime, timezone
+from datetime import datetime
+from pydantic import NaiveDatetime
 
 from sqlalchemy.orm  import registry
 from sqlmodel        import Field, SQLModel
@@ -16,7 +17,7 @@ class terminal_model(SQLModel, registry=registry(), checkfirst=False): #terminal
 
 
 class terminal_rec(terminal_model, table=True):
-    date    : datetime  =  Field(default_factory = lambda: datetime.now(timezone.utc), primary_key = True)
+    date    : NaiveDatetime  =  Field(default_factory = datetime.now, primary_key = True)
     rec_src : str       =  Field(max_length = 16  , default = 'nosrc'      )  #Sourcse, app or system
     text    : str       =  Field(max_length = 2048, default = 'notext'     ) 
 

@@ -1,6 +1,7 @@
 import os
 from typing   import Any, Dict
-from datetime import datetime, timezone
+from datetime import datetime
+from pydantic import NaiveDatetime
 from pathlib  import Path
 
 from sqlalchemy.orm  import registry
@@ -74,7 +75,7 @@ class connector_rec(server_model, table=True): #drivers connector
     properties   : Dict[str, Any] = Field(default={}, sa_column=Column(JSON))
 
     online       : bool           = Field(default = False,                  )
-    last_updated : datetime       = Field(default_factory = lambda: datetime.now(timezone.utc)    )
+    last_updated : NaiveDatetime       = Field(default_factory = datetime.now    )
     binds        : Dict[str, Any] = Field(default=[], sa_column=Column(JSON))
 
 
