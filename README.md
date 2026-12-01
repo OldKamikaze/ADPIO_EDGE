@@ -29,10 +29,10 @@ Dependencies for Python:
    sqlalchemy[asyncio]
 
 #Following for bacpypes3
-	bacpypes3
+   bacpypes3
 
 #amqtt
-	amqtt
+   amqtt
 
 ```
 
@@ -49,7 +49,9 @@ More info and documents can be found at [ADPIO EDGE DOCUMENTATION](https://adpio
 ## SETTINGS:
 Edit /home/user/.ADPIOEDGE/settings.json 
 
-python_exe       (python) - python prefix, change only if prefix is not python. (ex python3)
-win32_VM         ("")     - virtual memory path for Windows
-terminal.gui     (true)   - output terminal in os terminal or web interface
-terminal.virtual (true)   - save output to virtual memory or HDD
+python_exe       (python) - python prefix, change only if prefix is not python. (ex python3)\
+win32_VM         ("")     - virtual memory path for Windows\
+terminal.gui     (true)   - output terminal in os terminal or web interface\
+terminal.virtual (true)   - save output to virtual memory or HDD\
+
+[More Settings](https://adpioedge.com/docs/install/settings) 
