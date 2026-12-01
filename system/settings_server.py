@@ -4,12 +4,13 @@ import shutil
 import sys
 from   pathlib import Path
 
-from lib.globals       import ROOT_FOLDER, WORKSPACE, APPS_FOLDER, ASSET_FOLDER
-from lib.database_sql.server_virt_model import server_virt_db, params_runtime_rec
+from lib.globals       import ROOT_FOLDER, WORKSPACE, APPS_FOLDER, ASSET_FOLDER, VIRTUAL_SPACE
+
 
 class settings_cfg:
     def __init__(self):
         self.uvicorn            = None
+        self.win32_VM           = None
         self.bacnet_server      = None
         self.mqtt_client_server = None
         self.mqtt_broker_server = None
@@ -56,12 +57,7 @@ class settings_cfg:
         #        os.mkdir( f"{WORKSPACE}{Path('/log')}" )
         #    except OSError as error:  
         #        print(error)
-        
-        if sys.platform == "win32" and not os.path.isdir( f"{WORKSPACE}{Path('/vm')}" ):
-            try: 
-                os.mkdir(f"{WORKSPACE}{Path('/vm')}")
-            except OSError as error:  
-                print(error)             
+               
                                       
         
     def read_settings(self):
@@ -70,13 +66,26 @@ class settings_cfg:
             cls = ujson.loads( rd )
             
             self.python         = cls['python_exe']
+            self.win32_VM       = cls['win32_VM']
+
             self.terminal       = cls['terminal']
-            
-            self.uvicorn        = cls['uvicorn']
+            self.uvicorn        = cls['uvicorn']            
 
             self.bacnet_server      = cls['BACnet_server']
             self.mqtt_client_server = cls['MQTT_client']
             self.mqtt_broker_server = cls['MQTT_broker']
+
+        if sys.platform == "win32":
+            if self.win32_VM == "": 
+                VIRTUAL_SPACE = f"{WORKSPACE}{Path('/vm')}"
+            else:
+                VIRTUAL_SPACE = f"{Path(self.win32_VM)}"
+
+            if not os.path.isdir(VIRTUAL_SPACE):
+                try: 
+                    os.mkdir(f"{WORKSPACE}{Path('/vm')}")
+                except OSError as error:  
+                    print(error)      
             
 
 

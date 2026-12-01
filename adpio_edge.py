@@ -341,11 +341,9 @@ def main():
         log_lvl     = "info"   
         print("DEBUG ON !!!")
 
-
     if sys.platform == "win32":  
-        auto_reload = False  #otherwise create_subprocess_exec does not work 
-        workers     = 1      #Works only with 1
-
+        auto_reload = False     #otherwise create_subprocess_exec does not work 
+        workers     = 1         #Works only with 1
 
 #Init Workspace DB
     clear_virtual_db()

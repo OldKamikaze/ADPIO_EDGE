@@ -31,12 +31,16 @@ class engine_db:
         self.engine = create_engine(
             self.db_addr, 
             connect_args=connect_args, 
-        )    #,echo=True)
+            #echo=True
+        )    
 
-        if create_model: self.model.metadata.create_all(self.engine)
+        if create_model: 
+            try:
+                self.model.metadata.create_all(self.engine)
+            except Exception as ex:
+                print(f"Failed init DB: {ex}")
 
         if self.db_debug: print(f"{self.db_addr} Data Base Initilized")  
-
 
     def add_record_na(self, record): #Not Async
         with Session(self.engine) as session:
