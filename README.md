@@ -17,24 +17,22 @@ Dependencies for Python:
     python313 +
 
 #FastAPI
-		uvicorn
-		uvloop (optional)
-		fastapi
-		ujson
-		psutil #For CPU Info
+   uvicorn
+   uvloop (optional)
+   fastapi
+   ujson
+   psutil #For CPU Info
 
 #SQLMODEL
-		sqlmodel
-		greenlet
-		sqlalchemy[asyncio]
+   sqlmodel
+   greenlet
+   sqlalchemy[asyncio]
 
 #Following for bacpypes3
-		bacpypes3
-
+	bacpypes3
 
 #amqtt
-		amqtt
-
+	amqtt
 
 ```
 
@@ -55,4 +53,3 @@ python_exe       (python) - python prefix, change only if prefix is not python. 
 win32_VM         ("")     - virtual memory path for Windows
 terminal.gui     (true)   - output terminal in os terminal or web interface
 terminal.virtual (true)   - save output to virtual memory or HDD
-
