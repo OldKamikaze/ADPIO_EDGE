@@ -22,8 +22,9 @@ def sort_by_order(rec):
     
 async def rebuild_logic_db(content):   
     try:
-        if sys.platform == "win32":  file_list = glob(rf'.\lib\lib_embed\*.py') 
-        else: file_list = glob('./lib/lib_embed/*.py') 
+        #if sys.platform == "win32":  file_list = glob('.\\lib\\lib_embed\\*.py') 
+        #else:                        
+        file_list = glob('./lib/lib_embed/*.py') 
         print("File List: " + str(file_list))
         
         block_db = []
@@ -33,7 +34,7 @@ async def rebuild_logic_db(content):
 
             if sys.platform == "win32": imortloc = str(file).replace('.\\lib\\', '').replace('.py', '').replace('\\', '.')
             else:                       imortloc = str(file).replace('./lib/', '').replace('.py', '').replace('/', '.')
-
+            
             filename = str(imortloc).split(".")[-1]
             
             print("Import Location: " + imortloc)

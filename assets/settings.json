@@ -1,6 +1,5 @@
 {
     "python_exe": "python",
-    "win32_VM": "",
 
     "terminal": { 
         "gui"     : true, 
