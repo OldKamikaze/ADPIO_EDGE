@@ -14,7 +14,7 @@ Build around main fundamentals:
 
 Dependencies for Python:
 ```
-    python313 +
+   python313 +
 
 #FastAPI
    uvicorn
@@ -26,20 +26,19 @@ Dependencies for Python:
 #SQLMODEL
    sqlmodel
    greenlet
-   sqlalchemy[asyncio]
+   sqlalchemy
 
 #Following for bacpypes3
    bacpypes3
 
 #amqtt
    amqtt
-
 ```
 
 
 ## QUICK START
 Instructions on getting started:
-1. `./start_adpio.sh` or `./start_adpio.sh debug`
+1. `python adpio_edge.py -O`
 2. Open <http://localhost:8000>
 3. Login with default credentials admin/admin
 
@@ -48,10 +47,10 @@ More info and documents can be found at [ADPIO EDGE DOCUMENTATION](https://adpio
 
 ## SETTINGS:
 Edit /home/user/.ADPIOEDGE/settings.json 
+[MORE SETTINGS](https://adpioedge.com/docs/install/settings) 
 
 python_exe       (python) - python prefix, change only if prefix is not python. (ex python3)\
 win32_VM         ("")     - virtual memory path for Windows\
 terminal.gui     (true)   - output terminal in os terminal or web interface\
 terminal.virtual (true)   - save output to virtual memory or HDD\
 
-[More Settings](https://adpioedge.com/docs/install/settings) 
